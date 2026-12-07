@@ -1,0 +1,57 @@
+{
+  "name": "dsh-context-roller",
+  "version": "0.1.4",
+  "description": "Keep only the newest N tokens of a session in the model's view, scrolling older turns out of the context window.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "tools",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "tests",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node tests/roll.test.mjs && node tests/client.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-locale"
+      ],
+      "immediately": true
+    }
+  },
+  "engines": {
+    "node": ">=18",
+    "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.19.0"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "context-window",
+    "long-context",
+    "session",
+    "cordis",
+    "context-roller"
+  ]
+}

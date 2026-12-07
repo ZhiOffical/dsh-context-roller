@@ -1,0 +1,7 @@
+# 滚动上下文窗口：只把最近 maxContextTokens 个 token 注入模型，
+# 更早的对话滚动出窗口（仍完整保留在会话日志与会话记录里）。
+- insert:
+    - id: context-roller
+      name: 'dsh-context-roller'
+      config:
+        maxContextTokens: 500000

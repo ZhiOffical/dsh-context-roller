@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Context roller",
+    "description": "Keeps only the newest N tokens of a session in the model's view. Older messages scroll out of the context window but stay in the session log. Change the budget in Settings -> Plugins -> Context roller, or with the /roller command."
+  }
+}
