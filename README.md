@@ -4,6 +4,17 @@
 
 和「压缩摘要」不同，它不摘要、不调用模型、不改写内容——只是把最早的一截从**注入**里摘掉。被摘掉的消息**仍然完整留在会话日志里**（可回放、可 fork、可以在会话记录里翻），只是不再进入模型的 prompt。
 
+## 安装
+
+```bash
+dsh plugin --profile desktop add dsh-context-roller
+还没有 npm 包时，直接从仓库装：
+
+bash
+
+
+dsh plugin --profile desktop add https://github.com/ZhiOffical/dsh-context-roller
+
 ## 行为
 
 - 每次调用模型之前（`agent/pre-step`）检查一次当前注入压力。
